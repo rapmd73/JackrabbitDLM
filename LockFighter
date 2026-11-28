@@ -46,7 +46,7 @@ w=0     # Writes
 k=0     # Connection killed, payload too large
 
 # Connection timeout is 10 seconds
-fw1=DLM.Locker("LockerTest",Timeout=10,Retry=0,Port=port)
+fw1=DLM.Locker("LockerTest",Timeout=10,Retry=0,Port=port,AllowExtention=True)
 Memory=DLM.Locker('LockFighter',ID='LockFighterMemory',Port=port)
 
 if not fw1.IsDLM():

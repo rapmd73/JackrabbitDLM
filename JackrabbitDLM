@@ -517,6 +517,7 @@ def ProcessPayload(addr,data):
         # If contention defense is allowed, add 1 second.  This allows competing
         # consumers to protect original owner under certain conditions.
         if 'AllowExtention' in Locker[FileName]:
+            Statistics['AllowExtention']=Statistics.get('AllowExtention',0)+1
             Locker[FileName]['Expire']+=1
         return jsonStatus("NotOwner")
     # Unlock request
