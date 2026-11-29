@@ -162,6 +162,7 @@ class Locker:
     def Retry(self,action,expire,casefold=True):
         payload={ "ID":self.ID, "FileName":self.filename, "Action":action,
                   "Expire":str(expire) }
+
         if self.AllowExtention:
             payload['AllowExtention']="Yes"
 
@@ -242,6 +243,9 @@ class Locker:
             payload["Action"]="Lock"
         else:
             payload["Action"]="TestLock"
+
+        if self.AllowExtention:
+            payload['AllowExtention']="Yes"
 
         if self.name or self.identity:
             payload['Name']=self.name
